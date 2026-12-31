@@ -226,9 +226,24 @@ Please note that EML AdminTool, and therefore the Launchers too, will be unavail
           </p>
         </div>
         <div class="actions">
-          <button class="secondary" onclick={runUpdate}>{$l.dashboard.emlatSettings.update.runUpdate}</button>
+          <button
+            class="secondary"
+            onclick={runUpdate}
+            disabled={data.update.currentVersion.split('.')[0] !== data.update.latestVersion.split('.')[0]}
+          >
+            {$l.dashboard.emlatSettings.update.runUpdate}
+          </button>
         </div>
       </div>
+      {#if data.update.currentVersion.split('.')[0] !== data.update.latestVersion.split('.')[0]}
+        <div class="update-warning">
+          <p><i class="fa-solid fa-circle-exclamation"></i></p>
+          <p>
+            You cannot update to EML AdminTool {data.update.latestVersion} because it is a major version update. Please see
+            <a href="https://emlproject.com/docs/v3/eml-admintool/migrate-from-v2" target="_blank">this page</a> for more information.
+          </p>
+        </div>
+      {/if}
       <div class="changelogs">
         <div class="changelogs-in">
           <Markdown source={data.update.changelogs} />
@@ -326,6 +341,27 @@ Please note that EML AdminTool, and therefore the Launchers too, will be unavail
       i {
         font-size: 20px;
         color: var(--status-error-color);
+      }
+    }
+  }
+
+  div.update-warning {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding: 15px 17px;
+    border-radius: 10px;
+    backdrop-filter: blur(3px);
+    background: var(--notification-warning-background);
+    border: 1px solid var(--notification-warning-border);
+
+    p {
+      margin: 0;
+
+      i {
+        font-size: 20px;
+        color: var(--status-warning-color);
       }
     }
   }
